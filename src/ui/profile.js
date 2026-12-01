@@ -176,7 +176,7 @@ export function abrirPerfil(p, { aoFechar } = {}) {
   );
 
   const faixaFesta = festa && h('div', { class: 'faixa-festa', role: 'note' },
-    h('div', {}, h('b', {}, `Hoje é aniversário de ${chamado}!`), h('span', {}, 'Que tal mandar os parabéns?')),
+    h('div', {}, h('b', {}, `Hoje é aniversário de ${chamado}!`), h('span', {}, p.aniversarioExemplo ? 'Aniversário de exemplo, só para demonstração.' : 'Que tal mandar os parabéns?')),
     h('div', { class: 'faixa-acoes' },
       parabens && h('a', { class: 'btn prim', href: parabens }, 'Mandar parabéns'),
       h('button', { class: 'btn', type: 'button', onclick: () => confete() }, 'Mais confete')));
@@ -194,7 +194,7 @@ export function abrirPerfil(p, { aoFechar } = {}) {
       dado('Curso', p.curso),
       dado('Período', periodoTxt),
       dado('No CITi desde', p.entrada && (casa != null ? `${p.entrada} (${duracao(casa)})` : p.entrada), casa != null),
-      dado('Aniversário', p.aniversario),
+      dado('Aniversário', p.aniversario && (p.aniversarioExemplo ? `${p.aniversario} (exemplo)` : p.aniversario)),
       ...(p.extras || []).map(([k, v]) => dado(k, v)),
     ),
     blocoTrajetoria(p),

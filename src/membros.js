@@ -1,4 +1,5 @@
 import { iniciarBase, salvarLinhas, limpar } from './lib/store.js';
+import { garantirAniversariante } from './lib/birthday.js';
 import { buscar, filtrar, acharPorEmail, areasDe, agruparPorLetra, cursosDe, periodosDe, FAIXAS_TEMPO } from './lib/search.js';
 import { paraCSV } from './lib/export.js';
 import { separarProjetos } from './lib/projects.js';
@@ -180,7 +181,7 @@ async function receber(file) {
     const linhas = await lerArquivo(file);
     const resultado = linhasParaPessoas(linhas);
     salvarLinhas(linhas, file.name);
-    base = { ...resultado, origem: 'planilha', nomeArquivo: file.name };
+    base = { ...resultado, pessoas: garantirAniversariante(resultado.pessoas), origem: 'planilha', nomeArquivo: file.name };
     const n = resultado.pessoas.length;
     status(`${n} ${n === 1 ? 'perfil gerado' : 'perfis gerados'} a partir de ${file.name}.`);
     $('#relatorio').replaceChildren(h('table', { class: 'mapa' },

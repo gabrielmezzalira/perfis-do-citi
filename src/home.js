@@ -189,7 +189,7 @@ if (hojeNiver.length) {
   const faixa = $('#festa-hoje');
   faixa.replaceChildren(
     h('span', { class: 'festa-avas' }, hojeNiver.slice(0, 3).map(p => avatar(p))),
-    h('span', {}, h('b', {}, texto), h('small', {}, 'Clique para ver o perfil e mandar os parabéns')));
+    h('span', {}, h('b', {}, texto), h('small', {}, hojeNiver.every(p => p.aniversarioExemplo) ? 'Aniversário de exemplo · clique para ver o perfil' : 'Clique para ver o perfil e mandar os parabéns')));
   faixa.setAttribute('role', 'button');
   faixa.tabIndex = 0;
   const abrir = () => abrirPerfil(hojeNiver[0]);

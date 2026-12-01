@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parseData, duracao, semestreDe, tempoDeCasa, formatarMes } from '../src/lib/dates.js';
-import { diaMes, ehAniversario, aniversariantesHoje, aniversariantesDoMes } from '../src/lib/birthday.js';
+import { diaMes, ehAniversario, aniversariantesHoje, aniversariantesDoMes, garantirAniversariante } from '../src/lib/birthday.js';
 import { dividirItens, parseProjeto, separarProjetos, projetoParaTexto } from '../src/lib/projects.js';
 import { indiceHabilidades, quemSabe, nivelCargo, trilhaDe, organograma, porSemestre, novaRodada, rotulosCurtos, NIVEIS, resolverGestores } from '../src/lib/explore.js';
 import { trajetoria, periodoCargo } from '../src/lib/cargos.js';
@@ -238,5 +238,31 @@ describe('coluna Gestor', () => {
       ['Liderança', ['Carla Comercial']], ['Gerência', ['Rafael Dias', 'Tiago Lucena']],
     ]);
     expect(o.areas.find(a => a.area === 'Institucional').total).toBe(2);
+  });
+});
+
+describe('aniversário de exemplo', () => {
+  const ps = ['a', 'b', 'c', 'd'].map(id => ({ id, nome: id.toUpperCase(), aniversario: '' }));
+  it('sem aniversariante: escolhe uma pessoa, marca como exemplo', () => {
+    const r = garantirAniversariante(ps, HOJE);
+    const hoje = aniversariantesHoje(r, HOJE);
+    expect(hoje).toHaveLength(1);
+    expect(hoje[0]).toMatchObject({ aniversario: '01/12', aniversarioExemplo: true });
+    expect(ps.every(p => !p.aniversario)).toBe(true); // não altera o original
+  });
+  it('mesma pessoa no mesmo dia, independente da ordem', () => {
+    const a = aniversariantesHoje(garantirAniversariante(ps, HOJE), HOJE)[0].id;
+    const b = aniversariantesHoje(garantirAniversariante([...ps].reverse(), HOJE), HOJE)[0].id;
+    expect(a).toBe(b);
+  });
+  it('prefere a pessoa configurada (Gabriella, de Inovação)', () => {
+    const comGabi = [...ps, { id: 'gabriellaoliveira@citi.org', email: 'gabriellaoliveira@citi.org', nome: 'Gabriella Giovana Oliveira', aniversario: '' }];
+    expect(aniversariantesHoje(garantirAniversariante(comGabi, HOJE), HOJE).map(p => p.nome)).toEqual(['Gabriella Giovana Oliveira']);
+  });
+  it('com aniversariante real, não inventa', () => {
+    const real = [...ps, { id: 'e', nome: 'E', aniversario: '01/12/2000' }];
+    const r = garantirAniversariante(real, HOJE);
+    expect(r).toBe(real);
+    expect(r.some(p => p.aniversarioExemplo)).toBe(false);
   });
 });

@@ -1,5 +1,6 @@
 import { BASE_FICTICIA } from './data.js';
 import { linhasParaPessoas, lerCSV, lerXLSX } from './parse.js';
+import { garantirAniversariante } from './birthday.js';
 
 // A planilha enviada fica só neste navegador (localStorage). Nada vai para servidor.
 export const CHAVE = 'citi-perfis:planilha';
@@ -49,8 +50,7 @@ async function lerPadrao() {
 
 // Ordem: planilha enviada neste navegador > planilha padrão do projeto > base fictícia.
 export async function iniciarBase() {
-  const salvo = lerSalvo();
-  if (salvo) return salvo;
-  cachePadrao ??= lerPadrao();
-  return (await cachePadrao) ?? ficticia();
+  let base = lerSalvo();
+  if (!base) { cachePadrao ??= lerPadrao(); base = (await cachePadrao) ?? ficticia(); }
+  return { ...base, pessoas: garantirAniversariante(base.pessoas) };
 }
