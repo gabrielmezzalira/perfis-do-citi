@@ -11,3 +11,5 @@ dist
 # Arquivos pessoais na pasta do projeto
 Captura de Tela*
 *.pdf
+.vercel
+.env*
