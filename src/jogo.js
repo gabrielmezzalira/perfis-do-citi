@@ -1,11 +1,11 @@
-import { carregarBase } from './lib/store.js';
+import { iniciarBase } from './lib/store.js';
 import { novaRodada } from './lib/explore.js';
 import { separarProjetos } from './lib/projects.js';
 import { h, avatar, abrirPerfil } from './ui/profile.js';
 import { confete } from './ui/confetti.js';
 
 const $ = s => document.querySelector(s);
-const { pessoas } = carregarBase();
+const { pessoas } = await iniciarBase();
 const usados = new Set();
 const CHAVE_RECORDE = 'citi-perfis:recorde';
 let pontos = 0, seq = 0, acertos = 0, total = 0, rodada = null, dicas = 0, respondida = false;

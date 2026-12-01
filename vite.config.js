@@ -3,7 +3,9 @@ import { resolve } from 'node:path';
 
 export default defineConfig({
   base: './',
+  appType: 'mpa',
   build: {
+    target: 'es2022', // top-level await nas páginas
     rollupOptions: {
       input: {
         index: resolve(import.meta.dirname, 'index.html'),

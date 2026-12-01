@@ -40,4 +40,6 @@ npm test        # testes (Vitest)
 npm run build   # gera dist/ para publicar
 ```
 
-Nunca suba a planilha real de membros para o repositório: `*.xlsx` está no `.gitignore`. A base que vem no site é fictícia.
+## Dados
+
+O site carrega sozinho a planilha padrão `public/dados/membros.xlsx` (dados do CITi, publicados com autorização). Para atualizar, substitua esse arquivo. Quem quiser ver outra planilha pode carregá-la no botão "Trocar planilha": ela fica só no navegador de quem enviou. Sem a planilha padrão, o site usa uma base fictícia de demonstração. Outras `.xlsx` continuam bloqueadas no `.gitignore`.

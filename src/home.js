@@ -1,4 +1,4 @@
-import { carregarBase, CHAVE } from './lib/store.js';
+import { iniciarBase, CHAVE } from './lib/store.js';
 import { buscar, ordenarAlfabetico, acharPorEmail, areasDe } from './lib/search.js';
 import { norm } from './lib/normalize.js';
 import { aniversariantesHoje, aniversariantesDoMes } from './lib/birthday.js';
@@ -7,7 +7,7 @@ import { confete } from './ui/confetti.js';
 
 const $ = s => document.querySelector(s);
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const { pessoas, origem, nomeArquivo } = carregarBase();
+const { pessoas, origem, nomeArquivo } = await iniciarBase();
 const ordenadas = ordenarAlfabetico(pessoas);
 
 $('#ico-busca').innerHTML = ICONE_BUSCA;
@@ -25,8 +25,8 @@ $('#n-cursos').textContent = valTerceiro;
 $('#nucleo-num').textContent = pessoas.length;
 
 // De onde vêm os números: planilha carregada ou base de demonstração.
-$('#fonte').replaceChildren(...(origem === 'planilha'
-  ? [h('span', { class: 'ponto ok' }), `Dados da planilha ${nomeArquivo}`]
+$('#fonte').replaceChildren(...(origem !== 'exemplo'
+  ? [h('span', { class: 'ponto ok' }), origem === 'padrao' ? 'Dados da planilha do CITi' : `Dados da planilha ${nomeArquivo}`]
   : [h('span', { class: 'ponto' }), 'Base fictícia de demonstração. ', h('a', { href: 'membros.html#planilha' }, 'Carregar a planilha do CITi')]));
 
 // Planilha trocada em outra aba: atualiza a capa.

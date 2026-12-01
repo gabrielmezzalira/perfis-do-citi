@@ -3,6 +3,8 @@ dist
 .DS_Store
 # Nunca suba planilha real de membros
 *.xlsx
+# Planilha padrão do site (dados autorizados pelo CITi)
+!public/dados/membros.xlsx
 *.xls
 !tests/fixtures/*.csv
 

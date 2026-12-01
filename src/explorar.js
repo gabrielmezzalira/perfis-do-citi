@@ -1,4 +1,4 @@
-import { carregarBase } from './lib/store.js';
+import { iniciarBase } from './lib/store.js';
 import { indiceHabilidades, quemSabe, organograma, porSemestre, NIVEIS, rotulosCurtos } from './lib/explore.js';
 import { comCargoFuturo, anoFuturoDe } from './lib/cargos.js';
 import { comTrajetoria } from './ui/hovercard.js';
@@ -7,10 +7,10 @@ import { norm, nomeCurto } from './lib/normalize.js';
 import { h, avatar, abrirPerfil, ICONE_BUSCA } from './ui/profile.js';
 
 const $ = s => document.querySelector(s);
-const { pessoas, origem, nomeArquivo } = carregarBase();
+const { pessoas, origem, nomeArquivo } = await iniciarBase();
 const params = new URLSearchParams(location.search);
 $('#ico-busca').innerHTML = ICONE_BUSCA;
-$('#origem').textContent = `${pessoas.length} pessoas ${origem === 'planilha' ? `da planilha ${nomeArquivo}` : 'da base fictícia de demonstração'}`;
+$('#origem').textContent = `${pessoas.length} pessoas ${origem === 'planilha' ? `da planilha ${nomeArquivo}` : origem === 'padrao' ? 'da planilha do CITi' : 'da base fictícia de demonstração'}`;
 
 /* abas com hash (#quem-sabe, #organograma, #linha-do-tempo) */
 const abas = [...document.querySelectorAll('[role=tab]')];

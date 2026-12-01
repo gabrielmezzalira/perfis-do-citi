@@ -1,4 +1,4 @@
-import { carregarBase, salvarLinhas, limpar } from './lib/store.js';
+import { iniciarBase, salvarLinhas, limpar } from './lib/store.js';
 import { buscar, filtrar, acharPorEmail, areasDe, agruparPorLetra, cursosDe, periodosDe, FAIXAS_TEMPO } from './lib/search.js';
 import { paraCSV } from './lib/export.js';
 import { separarProjetos } from './lib/projects.js';
@@ -11,7 +11,7 @@ import { comTrajetoria } from './ui/hovercard.js';
 
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
-let base = carregarBase();
+let base = await iniciarBase();
 let animar = true;
 
 $('#ico-busca').innerHTML = ICONE_BUSCA;
@@ -40,7 +40,7 @@ function montarAreas(manter) {
 function montarOrigem() {
   $('#origem').replaceChildren(
     h('b', {}, `${base.pessoas.length} pessoas`),
-    base.origem === 'planilha' ? ` da planilha ${base.nomeArquivo}` : ' da base fictícia de demonstração',
+    base.origem === 'planilha' ? ` da planilha ${base.nomeArquivo}` : base.origem === 'padrao' ? ' da planilha do CITi' : ' da base fictícia de demonstração',
   );
 }
 
@@ -199,10 +199,10 @@ const soltar = $('#soltar');
 ['dragleave', 'drop'].forEach(ev => soltar.addEventListener(ev, e => { e.preventDefault(); soltar.classList.remove('sobre'); }));
 soltar.addEventListener('drop', e => receber(e.dataTransfer.files[0]));
 
-$('#usar-exemplo').addEventListener('click', () => {
-  limpar(); base = carregarBase();
+$('#usar-exemplo').addEventListener('click', async () => {
+  limpar(); base = await iniciarBase();
   busca.value = ''; montarAreas(''); montarFiltros({ curso: '', periodo: '', tempo: '' }); montarOrigem(); sincronizarURL(); animar = true; desenhar();
-  status('Base fictícia restaurada.');
+  status(base.origem === 'padrao' ? `Planilha padrão restaurada (${base.pessoas.length} pessoas).` : 'Base fictícia restaurada.');
 });
 
 $('#modelo').addEventListener('click', () => {
