@@ -1,0 +1,22 @@
+/* Impressão / PDF da lista filtrada: fundo branco, sem controles. */
+@page { size: A4; margin: 14mm; }
+:root { --g: #1c7a3f; --ink: #111; --ink2: #333; --mut: #555; }
+body { background: #fff !important; color: #111; font-size: 11pt; }
+.topo nav, .cabecalho .btn, .ferramentas, .rodape, dialog, .toast, .confete { display: none !important; }
+.topo { padding: 0 0 8mm; }
+.topo .logo img { filter: invert(1); height: 22px; }
+.cabecalho { padding: 0 0 6mm; }
+.cabecalho h1 { color: #111; font-size: 22pt; }
+.origem, .origem b { color: #333 !important; }
+.letra { padding-top: 4mm; break-inside: avoid-page; }
+.letra h2 { color: #1c7a3f; }
+.letra h2::after { background: #ccc; }
+.grade { grid-template-columns: repeat(2, 1fr) !important; gap: 3mm; }
+.membro { background: #fff !important; border: 1px solid #bbb !important; box-shadow: none !important; transform: none !important; animation: none !important; break-inside: avoid; }
+.membro .nome, .membro .agora b { color: #111 !important; }
+.membro .ape, .membro .mail { color: #1c7a3f !important; }
+.membro .cargo, .membro .agora, .membro .area-tag { color: #444 !important; }
+.membro .rodape-card { border-color: #ddd; }
+.membro .mail::after { content: ''; }
+.ava .chapeu, .ava.festa::after { display: none; }
+mark { background: none; color: inherit; }

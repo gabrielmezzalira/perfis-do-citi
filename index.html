@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfis do CITi</title>
+<meta name="description" content="Conheça as pessoas que fazem o CITi: perfis, contatos, áreas e cursos de cada membro.">
+<meta name="theme-color" content="#030504">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/home.css">
+</head>
+<body>
+<div class="brilho" aria-hidden="true"></div>
+
+<header class="topo wrap">
+  <a class="logo" href="./" aria-label="CITi, página inicial"><img src="/img/logo-citi-branco.png" alt="CITi" width="59" height="30"></a>
+  <nav aria-label="Principal">
+    <a href="./" aria-current="page">Início</a>
+    <a href="membros.html">Membros</a>
+    <a href="explorar.html#organograma">Organograma</a>
+    <a href="explorar.html">Explorar</a>
+    <a href="jogo.html">Jogo</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="titulo">
+    <div class="texto">
+      <div class="festa-hoje" id="festa-hoje" hidden></div>
+      <span class="rotulo">CITi · Pessoas</span>
+      <h1 id="titulo">O CITi é feito de <span class="g">pessoas</span>.</h1>
+      <p class="sub">Conheça quem faz cada projeto acontecer.</p>
+      <p class="apoio">Ache qualquer membro pelo nome, apelido, email ou número e fale com a pessoa em um clique.</p>
+
+      <div class="busca-rapida" role="search">
+        <label for="q" class="so-leitor">Buscar membro</label>
+        <div class="campo">
+          <span id="ico-busca"></span>
+          <input id="q" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Busque por nome, apelido ou email"
+                 role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <ul id="sugestoes" role="listbox" aria-label="Sugestões" hidden></ul>
+      </div>
+
+      <div class="ctas">
+        <a class="btn prim" href="membros.html">Conhecer o time</a>
+        <a class="btn" href="explorar.html#organograma">Ver organograma</a>
+        <a class="btn sutil" href="membros.html#planilha">Carregar planilha</a>
+      </div>
+
+      <dl class="numeros">
+        <div><dt>Membros</dt><dd id="n-membros">0</dd></div>
+        <div><dt>Áreas</dt><dd id="n-areas">0</dd></div>
+        <div><dt>Cursos</dt><dd id="n-cursos">0</dd></div>
+      </dl>
+      <p class="fonte" id="fonte"></p>
+    </div>
+
+    <div class="palco" id="palco" aria-label="Constelação de membros. Passe o mouse para ver quem é, clique para abrir o perfil.">
+      <svg class="aneis" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="47"/>
+      </svg>
+      <div class="nucleo" aria-live="polite">
+        <span class="nucleo-num" id="nucleo-num">0</span>
+        <span class="nucleo-rot" id="nucleo-rot">pessoas no CITi</span>
+      </div>
+      <div class="nos" id="nos"></div>
+    </div>
+  </section>
+
+  <section class="faixa wrap" aria-labelledby="t-areas">
+    <div class="card bloco-areas">
+      <span class="rotulo" id="t-areas">Onde as pessoas estão</span>
+      <ul class="barras" id="barras"></ul>
+    </div>
+    <div class="card bloco-niver">
+      <span class="rotulo">Aniversariantes de <span id="mes"></span></span>
+      <ul class="niver" id="niver"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape wrap">
+  <span>CITi · Perfis</span>
+  <span>Os dados ficam só no seu navegador.</span>
+</footer>
+
+<script type="module" src="/src/home.js"></script>
+</body>
+</html>

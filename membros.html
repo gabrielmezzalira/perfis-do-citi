@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membros · Perfis do CITi</title>
+<meta name="description" content="Todos os membros do CITi em ordem alfabética, com busca por nome, apelido, email, cargo, curso ou número.">
+<meta name="theme-color" content="#030504">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/membros.css">
+<link rel="stylesheet" href="/src/styles/print.css" media="print">
+</head>
+<body>
+<header class="topo wrap">
+  <a class="logo" href="./" aria-label="CITi, página inicial"><img src="/img/logo-citi-branco.png" alt="CITi" width="59" height="30"></a>
+  <nav aria-label="Principal">
+    <a href="./">Início</a>
+    <a href="membros.html" aria-current="page">Membros</a>
+    <a href="explorar.html#organograma">Organograma</a>
+    <a href="explorar.html">Explorar</a>
+    <a href="jogo.html">Jogo</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="cabecalho">
+    <div>
+      <span class="rotulo">Membros</span>
+      <h1>Quem faz o CITi</h1>
+      <p class="origem" id="origem"></p>
+    </div>
+    <button class="btn" type="button" id="abrir-planilha">Trocar planilha</button>
+  </section>
+
+  <div class="ferramentas" id="ferramentas">
+    <div class="linha">
+      <div class="campo busca">
+        <label for="busca" class="so-leitor">Buscar membro</label>
+        <span id="ico-busca"></span>
+        <input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="Nome, apelido, email, cargo, curso ou número">
+      </div>
+      <label for="area" class="so-leitor">Filtrar por área</label>
+      <select id="area" class="select"></select>
+    </div>
+    <div class="filtros" id="filtros">
+      <label><span>Curso</span><select id="f-curso" class="select"></select></label>
+      <label><span>Período</span><select id="f-periodo" class="select"></select></label>
+      <label><span>Tempo de CITi</span><select id="f-tempo" class="select"></select></label>
+      <div class="exportar">
+        <button class="btn sutil" type="button" id="limpar-filtros" hidden>Limpar filtros</button>
+        <button class="btn" type="button" id="exportar-csv">Exportar CSV</button>
+        <button class="btn" type="button" id="imprimir">Imprimir / PDF</button>
+      </div>
+    </div>
+    <div class="linha2">
+      <nav class="az" id="az" aria-label="Ir para a letra"></nav>
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div id="lista"></div>
+</main>
+
+<dialog class="painel" id="painel-planilha" aria-labelledby="t-planilha">
+  <form method="dialog" class="painel-topo">
+    <div>
+      <span class="rotulo">Planilha</span>
+      <h2 id="t-planilha">Gerar perfis a partir de uma planilha</h2>
+    </div>
+    <button class="btn sutil" value="fechar" aria-label="Fechar">Fechar</button>
+  </form>
+  <p class="nota">Envie um .xlsx ou .csv. As colunas podem ter qualquer nome e ordem: a plataforma reconhece nome, apelido, email, número, cargo, área, curso, período e mais. O arquivo é lido aqui no navegador e não vai para nenhum servidor.</p>
+  <label class="soltar" id="soltar" for="arquivo">
+    <input type="file" id="arquivo" accept=".xlsx,.xls,.csv">
+    <b>Arraste a planilha aqui</b>
+    <span>ou clique para escolher o arquivo</span>
+  </label>
+  <p class="status" id="status" role="status"></p>
+  <div id="relatorio"></div>
+  <div class="painel-acoes">
+    <button class="btn sutil" type="button" id="modelo">Baixar planilha modelo</button>
+    <button class="btn" type="button" id="usar-exemplo">Voltar para a base fictícia</button>
+  </div>
+</dialog>
+
+<footer class="rodape wrap">
+  <span>CITi · Perfis</span>
+  <span>Os dados ficam só no seu navegador.</span>
+</footer>
+
+<script type="module" src="/src/membros.js"></script>
+</body>
+</html>

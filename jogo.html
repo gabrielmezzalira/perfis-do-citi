@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adivinhe quem é · Perfis do CITi</title>
+<meta name="description" content="Jogo para memorizar rostos e nomes de quem é do CITi.">
+<meta name="theme-color" content="#030504">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/jogo.css">
+</head>
+<body>
+<header class="topo wrap">
+  <a class="logo" href="./" aria-label="CITi, página inicial"><img src="/img/logo-citi-branco.png" alt="CITi" width="59" height="30"></a>
+  <nav aria-label="Principal">
+    <a href="./">Início</a>
+    <a href="membros.html">Membros</a>
+    <a href="explorar.html#organograma">Organograma</a>
+    <a href="explorar.html">Explorar</a>
+    <a href="jogo.html" aria-current="page">Jogo</a>
+  </nav>
+</header>
+
+<main class="wrap jogo">
+  <section class="cabecalho">
+    <span class="rotulo">Jogo</span>
+    <h1>Adivinhe quem é</h1>
+    <p class="intro">Para quem acabou de chegar decorar rostos e nomes do time. Sem dica vale 3 pontos; cada dica aberta tira 1.</p>
+  </section>
+
+  <dl class="placar">
+    <div><dt>Pontos</dt><dd id="pontos">0</dd></div>
+    <div><dt>Sequência</dt><dd id="seq">0</dd></div>
+    <div><dt>Acertos</dt><dd id="acertos">0 de 0</dd></div>
+    <div><dt>Recorde</dt><dd id="recorde">0</dd></div>
+  </dl>
+
+  <section class="mesa card" id="mesa" aria-live="polite"></section>
+</main>
+
+<footer class="rodape wrap">
+  <span>CITi · Perfis</span>
+  <span>Os dados ficam só no seu navegador.</span>
+</footer>
+
+<script type="module" src="/src/jogo.js"></script>
+</body>
+</html>

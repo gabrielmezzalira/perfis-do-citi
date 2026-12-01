@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+# Nunca suba planilha real de membros
+*.xlsx
+*.xls
+!tests/fixtures/*.csv
+
+# Arquivos pessoais na pasta do projeto
+Captura de Tela*
+*.pdf

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorar · Perfis do CITi</title>
+<meta name="description" content="Descubra quem sabe cada habilidade, veja o organograma do CITi e a linha do tempo de entradas por semestre.">
+<meta name="theme-color" content="#030504">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/explorar.css">
+</head>
+<body>
+<header class="topo wrap">
+  <a class="logo" href="./" aria-label="CITi, página inicial"><img src="/img/logo-citi-branco.png" alt="CITi" width="59" height="30"></a>
+  <nav aria-label="Principal">
+    <a href="./">Início</a>
+    <a href="membros.html">Membros</a>
+    <a href="explorar.html#organograma">Organograma</a>
+    <a href="explorar.html" aria-current="page">Explorar</a>
+    <a href="jogo.html">Jogo</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="cabecalho">
+    <span class="rotulo">Explorar</span>
+    <h1>O CITi por outros ângulos</h1>
+    <p class="origem" id="origem"></p>
+  </section>
+
+  <div class="abas" role="tablist" aria-label="Visões">
+    <button role="tab" id="aba-quem-sabe" aria-controls="quem-sabe" data-aba="quem-sabe">Quem sabe?</button>
+    <button role="tab" id="aba-organograma" aria-controls="organograma" data-aba="organograma">Organograma</button>
+    <button role="tab" id="aba-linha-do-tempo" aria-controls="linha-do-tempo" data-aba="linha-do-tempo">Linha do tempo</button>
+  </div>
+
+  <section role="tabpanel" id="quem-sabe" aria-labelledby="aba-quem-sabe" class="painel-aba" hidden>
+    <p class="intro">Precisa de alguém que saiba Figma, Python ou negociação? Escolha uma habilidade e veja quem domina.</p>
+    <div class="qs">
+      <div class="qs-esq card">
+        <div class="campo">
+          <label for="filtro-hab" class="so-leitor">Filtrar habilidades</label>
+          <span class="ico" id="ico-busca"></span>
+          <input id="filtro-hab" type="search" placeholder="Filtrar habilidades" autocomplete="off">
+        </div>
+        <div class="nuvem" id="nuvem"></div>
+      </div>
+      <div class="qs-dir" id="qs-resultado" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="organograma" aria-labelledby="aba-organograma" class="painel-aba" hidden>
+    <p class="intro">Árvore montada a partir das colunas de área e cargo: presidência no topo, diretoria de cada área e, abaixo, as trilhas (Dados, Produto, Software...) com gerência, liderança, especialistas e time.</p>
+    <div class="org-barra">
+      <div class="org-visao" id="org-visao"></div>
+      <div class="zoom" role="group" aria-label="Zoom da árvore">
+        <button type="button" id="zoom-menos" aria-label="Diminuir zoom">−</button>
+        <span id="zoom-valor" aria-live="polite">100%</span>
+        <button type="button" id="zoom-mais" aria-label="Aumentar zoom">+</button>
+        <button type="button" id="zoom-ajustar">Ajustar à tela</button>
+      </div>
+    </div>
+    <div class="org-vista" id="org-vista">
+      <div class="org" id="org"></div>
+    </div>
+    <p class="org-dica">Arraste para navegar. Passe o mouse em alguém para ver a trajetória; clique para abrir o perfil.</p>
+  </section>
+
+  <section role="tabpanel" id="linha-do-tempo" aria-labelledby="aba-linha-do-tempo" class="painel-aba" hidden>
+    <p class="intro">Quem entrou no CITi em cada semestre, pela data de entrada.</p>
+    <div class="ldt-resumo" id="ldt-resumo"></div>
+    <ol class="ldt" id="ldt"></ol>
+  </section>
+</main>
+
+<footer class="rodape wrap">
+  <span>CITi · Perfis</span>
+  <span>Os dados ficam só no seu navegador.</span>
+</footer>
+
+<script type="module" src="/src/explorar.js"></script>
+</body>
+</html>
